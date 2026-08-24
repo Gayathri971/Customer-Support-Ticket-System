@@ -1,0 +1,27 @@
+# Maven target directory
+target/
+
+# Local tools and dependencies download folder
+.tools/
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+*.log.*
+
+# IDE specific files
+.vscode/
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.factorypath
+
+# System and temporary files
+.DS_Store
+Thumbs.db
+temp/
+tmp/

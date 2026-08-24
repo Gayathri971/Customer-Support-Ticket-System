@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Support Ticket Command Center</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                <span>SupportHub</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" id="nav-tickets">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    Tickets
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">SA</div>
+                    <div class="profile-info">
+                        <span class="user-name">System Admin</span>
+                        <span class="user-role">Command Center</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            
+            <!-- VIEW 1: DASHBOARD ANALYTICS -->
+            <div id="view-dashboard" class="view-section active">
+                <header class="app-header">
+                    <div class="header-title">
+                        <h1>Operations Dashboard</h1>
+                        <p class="header-subtitle">Real-time customer service analytics monitor</p>
+                    </div>
+                </header>
+
+                <!-- Metrics Dashboard Cards Grid -->
+                <section class="metrics-grid" aria-label="Dashboard Statistics">
+                    <div class="metric-card card-total" id="card-stat-total">
+                        <div class="metric-content">
+                            <span class="metric-label">Total Tickets</span>
+                            <span class="metric-value" id="val-stat-total">0</span>
+                        </div>
+                        <div class="metric-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <div class="metric-card card-open" id="card-stat-open">
+                        <div class="metric-content">
+                            <span class="metric-label">Open</span>
+                            <span class="metric-value" id="val-stat-open">0</span>
+                        </div>
+                        <div class="metric-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <div class="metric-card card-assigned" id="card-stat-assigned">
+                        <div class="metric-content">
+                            <span class="metric-label">Assigned</span>
+                            <span class="metric-value" id="val-stat-assigned">0</span>
+                        </div>
+                        <div class="metric-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4.5"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                        </div>
+                    </div>
+
+                    <div class="metric-card card-progress" id="card-stat-progress">
+                        <div class="metric-content">
+                            <span class="metric-label">In Progress</span>
+                            <span class="metric-value" id="val-stat-progress">0</span>
+                        </div>
+                        <div class="metric-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                        </div>
+                    </div>
+
+                    <div class="metric-card card-resolved" id="card-stat-resolved">
+                        <div class="metric-content">
+                            <span class="metric-label">Resolved</span>
+                            <span class="metric-value" id="val-stat-resolved">0</span>
+                        </div>
+                        <div class="metric-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <div class="metric-card card-closed" id="card-stat-closed">
+                        <div class="metric-content">
+                            <span class="metric-label">Closed</span>
+                            <span class="metric-value" id="val-stat-closed">0</span>
+                        </div>
+                        <div class="metric-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Horizontal Distribution progress Chart -->
+                <section class="chart-section" aria-label="Ticket Status Distribution">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Volume Status Distribution</h3>
+                            <p class="chart-subtitle">Visual representation of active loads. Click on a bar to view detailed filters.</p>
+                        </div>
+                        <div class="chart-bars-container">
+                            
+                            <!-- Open Bar Row -->
+                            <div class="chart-bar-row" onclick="navigateToStatus('OPEN')">
+                                <span class="chart-bar-label">Open</span>
+                                <div class="chart-bar-track">
+                                    <div class="chart-bar-fill fill-open" id="bar-fill-open" style="width: 0%;"></div>
+                                </div>
+                                <span class="chart-bar-val" id="bar-val-open">0 (0%)</span>
+                            </div>
+
+                            <!-- Assigned Bar Row -->
+                            <div class="chart-bar-row" onclick="navigateToStatus('ASSIGNED')">
+                                <span class="chart-bar-label">Assigned</span>
+                                <div class="chart-bar-track">
+                                    <div class="chart-bar-fill fill-assigned" id="bar-fill-assigned" style="width: 0%;"></div>
+                                </div>
+                                <span class="chart-bar-val" id="bar-val-assigned">0 (0%)</span>
+                            </div>
+
+                            <!-- In Progress Bar Row -->
+                            <div class="chart-bar-row" onclick="navigateToStatus('IN_PROGRESS')">
+                                <span class="chart-bar-label">In Progress</span>
+                                <div class="chart-bar-track">
+                                    <div class="chart-bar-fill fill-progress" id="bar-fill-progress" style="width: 0%;"></div>
+                                </div>
+                                <span class="chart-bar-val" id="bar-val-progress">0 (0%)</span>
+                            </div>
+
+                            <!-- Resolved Bar Row -->
+                            <div class="chart-bar-row" onclick="navigateToStatus('RESOLVED')">
+                                <span class="chart-bar-label">Resolved</span>
+                                <div class="chart-bar-track">
+                                    <div class="chart-bar-fill fill-resolved" id="bar-fill-resolved" style="width: 0%;"></div>
+                                </div>
+                                <span class="chart-bar-val" id="bar-val-resolved">0 (0%)</span>
+                            </div>
+
+                            <!-- Closed Bar Row -->
+                            <div class="chart-bar-row" onclick="navigateToStatus('CLOSED')">
+                                <span class="chart-bar-label">Closed</span>
+                                <div class="chart-bar-track">
+                                    <div class="chart-bar-fill fill-closed" id="bar-fill-closed" style="width: 0%;"></div>
+                                </div>
+                                <span class="chart-bar-val" id="bar-val-closed">0 (0%)</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Detailed Status Breakdown Report -->
+                <section class="breakdown-section" aria-label="Status Details Breakdown">
+                    <div class="breakdown-card">
+                        <h3>Detailed Ticket Status Breakdown</h3>
+                        <div class="breakdown-container" id="breakdown-container">
+                            <div class="loading-spinner"></div>
+                            <p class="text-center">Aggregating breakdown logs...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW 2: TICKETS LEDGER -->
+            <div id="view-tickets" class="view-section">
+                <header class="app-header">
+                    <div class="header-title">
+                        <h1>Tickets Registry</h1>
+                        <p class="header-subtitle">Search, filter and resolve support logs</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="btn-open-create-modal">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            New Ticket
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Filters Section -->
+                <section class="filters-container" aria-label="Ticket Filters">
+                    <div class="search-bar">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="search-input" placeholder="Search by title, details...">
+                    </div>
+                    <div class="filter-dropdowns">
+                        <div class="select-wrapper">
+                            <select id="filter-status" aria-label="Filter by Status">
+                                <option value="">All Statuses</option>
+                                <option value="OPEN">Open</option>
+                                <option value="ASSIGNED">Assigned</option>
+                                <option value="IN_PROGRESS">In Progress</option>
+                                <option value="RESOLVED">Resolved</option>
+                                <option value="CLOSED">Closed</option>
+                            </select>
+                        </div>
+                        <div class="select-wrapper">
+                            <select id="filter-priority" aria-label="Filter by Priority">
+                                <option value="">All Priorities</option>
+                                <option value="LOW">Low</option>
+                                <option value="MEDIUM">Medium</option>
+                                <option value="HIGH">High</option>
+                                <option value="CRITICAL">Critical</option>
+                            </select>
+                        </div>
+                        <div class="select-wrapper">
+                            <select id="filter-agent" aria-label="Filter by Agent">
+                                <option value="">All Agents</option>
+                                <!-- Dynamically loaded -->
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" id="btn-reset-filters">Reset</button>
+                    </div>
+                </section>
+
+                <!-- Data Table Section -->
+                <section class="table-card" aria-label="Ticket Ledger">
+                    <div class="table-wrapper">
+                        <table id="tickets-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ticket Details</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Requester</th>
+                                    <th>Assigned Staff</th>
+                                    <th>Last Updated</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tickets-table-body">
+                                <!-- Dynamically injected rows -->
+                                <tr>
+                                    <td colspan="8" class="text-center py-5">
+                                        <div class="loading-spinner"></div>
+                                        Loading database logs...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Ticket Modal Dialog -->
+    <div class="modal" id="modal-create-ticket">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2>Initialize Support Request</h2>
+                <button class="modal-close" id="btn-close-create-modal">&times;</button>
+            </div>
+            <form id="form-create-ticket">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="create-customer">Select Customer (Requester)</label>
+                        <select id="create-customer" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="create-title">Issue Title</label>
+                        <input type="text" id="create-title" placeholder="Brief summary of the issue..." required maxlength="150">
+                    </div>
+                    <div class="form-group">
+                        <label for="create-description">Detailed Description</label>
+                        <textarea id="create-description" placeholder="Elaborate on how to replicate or error logs..." required rows="4" maxlength="2000"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="create-priority">Severity/Priority</label>
+                        <select id="create-priority" required>
+                            <option value="LOW">Low - General query or documentation typo</option>
+                            <option value="MEDIUM" selected>Medium - Functional issue with workarounds</option>
+                            <option value="HIGH">High - Crucial page or settings throwing errors</option>
+                            <option value="CRITICAL">Critical - Complete workflow blockade or site crash</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-create-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">File Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Assign Agent Modal Dialog -->
+    <div class="modal" id="modal-assign-agent">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h2>Assign Support Agent</h2>
+                <button class="modal-close" id="btn-close-assign-modal">&times;</button>
+            </div>
+            <form id="form-assign-agent">
+                <input type="hidden" id="assign-ticket-id">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="assign-agent">Select Available Agent</label>
+                        <select id="assign-agent" required></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-assign-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Confirm Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Description Modal Dialog -->
+    <div class="modal" id="modal-view-ticket">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="view-ticket-title">Ticket Details</h2>
+                <button class="modal-close" id="btn-close-view-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ticket-detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span id="view-ticket-status" class="status-badge">OPEN</span>
+                </div>
+                <div class="ticket-detail-row">
+                    <span class="detail-label">Priority:</span>
+                    <span id="view-ticket-priority" class="priority-badge">LOW</span>
+                </div>
+                <div class="ticket-detail-row">
+                    <span class="detail-label">Customer:</span>
+                    <span id="view-ticket-customer">Alice</span>
+                </div>
+                <div class="ticket-detail-row">
+                    <span class="detail-label">Assigned Agent:</span>
+                    <span id="view-ticket-agent">None</span>
+                </div>
+                <div class="ticket-detail-row">
+                    <span class="detail-label">Created At:</span>
+                    <span id="view-ticket-created">2026-08-24</span>
+                </div>
+                <div class="ticket-detail-group">
+                    <label>Description:</label>
+                    <div id="view-ticket-description" class="description-view-box"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btn-close-view-detail">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Javascript Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>
